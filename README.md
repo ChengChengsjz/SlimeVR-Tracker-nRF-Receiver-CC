@@ -8,7 +8,8 @@
 - `SlimeVR-Tracker-nRF-Receiver/` 是上游应用仓库（不纳入版本管理，由脚本检出）
 - `patches/receiver/` 放我们对上游的补丁
 - `scripts/` 放补丁应用、编译、刷写脚本
-- `tool/` 是图形化刷写/调试工具（`scripts\SlimeVRTool.exe`）
+- 图形化刷写/调试工具统一用 Tracker 仓库的那一份：
+  `..\SlimeVR-Tracker-nRF-CC\scripts\SlimeVRTool.exe`（本仓库不再自带工具与打包脚本）
 
 ## 快速开始
 
@@ -20,7 +21,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\update-official.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-receiver.ps1
 
 # 3) 刷写
-scripts\SlimeVRTool.exe
+..\SlimeVR-Tracker-nRF-CC\scripts\SlimeVRTool.exe
 ```
 
 ## 支持的板型
