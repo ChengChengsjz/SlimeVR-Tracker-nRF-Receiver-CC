@@ -36,7 +36,7 @@
     {
       "label": "刷写工具 GUI",
       "type": "shell",
-      "command": "${workspaceFolder}\\..\\SlimeVR-Tracker-nRF-CC\\scripts\\SlimeVRTool.exe",
+      "command": "${workspaceFolder}\\..\\..\\SlimeVR-nRF-Tool\\SlimeVRTool.exe",
       "problemMatcher": []
     }
   ]
