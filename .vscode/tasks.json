@@ -1,0 +1,49 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "接收器: 更新上游",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File ${workspaceFolder}\\scripts\\update-official.ps1",
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "接收器: 应用补丁",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File ${workspaceFolder}\\scripts\\apply-patches.ps1 -RepoDir ${workspaceFolder}\\SlimeVR-Tracker-nRF-Receiver -PatchDir ${workspaceFolder}\\patches\\receiver",
+      "problemMatcher": []
+    },
+    {
+      "label": "接收器: 编译 (promicro_uf2)",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File ${workspaceFolder}\\scripts\\build-receiver.ps1",
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "接收器: 编译 (holyiot_21017)",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File ${workspaceFolder}\\scripts\\build-receiver.ps1 -Board holyiot_21017/nrf52840",
+      "problemMatcher": []
+    },
+    {
+      "label": "接收器: 清空重建",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File ${workspaceFolder}\\scripts\\build-receiver.ps1 -Pristine",
+      "problemMatcher": []
+    },
+    {
+      "label": "刷写工具 GUI",
+      "type": "shell",
+      "command": "${workspaceFolder}\\scripts\\SlimeVRTool.exe",
+      "problemMatcher": []
+    },
+    {
+      "label": "接收器: 编译刷写工具",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File ${workspaceFolder}\\tool\\build-exe.ps1",
+      "problemMatcher": []
+    }
+  ]
+}

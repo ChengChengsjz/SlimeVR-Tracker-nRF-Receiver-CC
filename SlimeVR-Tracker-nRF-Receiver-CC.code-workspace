@@ -1,0 +1,27 @@
+{
+  "folders": [
+    { "path": "." }
+  ],
+  "settings": {
+    "files.encoding": "utf8",
+    "files.eol": "\r\n",
+    "files.exclude": {
+      "**/.git": true,
+      "**/__pycache__": true,
+      "build/.work": true,
+      "official_firmware": true
+    },
+    "search.exclude": {
+      "build": true,
+      "official_firmware": true,
+      "**/nrf": true,
+      "**/zephyr": true,
+      "**/modules": true
+    },
+    "C_Cpp.default.compileCommands": "",
+    "C_Cpp.default.browse.path": [
+      "${workspaceFolder}/SlimeVR-Tracker-nRF-Receiver/src"
+    ],
+    "C_Cpp.intelliSenseEngineFallback": "enabled"
+  }
+}

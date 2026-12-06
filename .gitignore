@@ -1,0 +1,29 @@
+# ---- SDK / 工具链（由 NCS／west 生成，不纳入版本管理）----
+/.west/
+/nrf/
+/zephyr/
+/modules/
+/nrfxlib/
+/bootloader/
+/tools/
+/test/
+
+# ---- 应用仓库（补丁目标，由 scripts 检出/更新）----
+/SlimeVR-Tracker-nRF-Receiver/
+
+# ---- 官方参考 clone（scripts/update-official.ps1 维护）----
+/official_firmware/
+
+# ---- 编译输出 ----
+/build/
+
+# ---- 本地环境 ----
+/scripts/pyocd-venv/
+**/__pycache__/
+*.log
+*.bak
+
+# ---- tool/ 打包中间产物（exe 本身提交在 scripts/ 下）----
+/tool/build_pyi/
+/tool/dist/
+/tool/__pycache__/
