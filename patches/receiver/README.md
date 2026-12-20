@@ -7,6 +7,5 @@
 编译前 `scripts/build-receiver.ps1` 会自动调用 `scripts/apply-patches.ps1`，
 补丁无法应用时会直接失败，避免静默编出未打补丁的固件。
 
-> 当前补丁目录为空：上游 0.1.0 在我们的 dongle 上工作正常。
-> 如果以后遇到接收器状态机卡在信道扫描（日志里每秒刷 `Initialized ESB`），
-> 补丁应该改在这里。
+> 当前只有补丁 0001（Windows 上跳过 `compile_commands.json` 符号链接），与新补丁无关的
+> 新增请按编号继续排下去（参见 [../docs/开发流程.md](../docs/开发流程.md)）。

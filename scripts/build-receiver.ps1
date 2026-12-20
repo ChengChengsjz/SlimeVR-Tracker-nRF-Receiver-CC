@@ -3,31 +3,40 @@
     [switch]$Pristine,
     [string]$Workspace = '',
     [string]$AppDir = '',
-    [string]$OutDir = ''
+    [string]$OutDir = '',
+    [string]$ToolchainPath = '',
+    [string]$NrfUtil = '',
+    [string]$NcsVersion = ''
 )
 
 # 编译 SlimeVR Receiver（上游代码 + patches\receiver 补丁）
-# SDK 复用：默认借用同级 SlimeVR-Tracker-nRF-CC 的 west 工作区，不重复克隆 NCS。
+# SDK 复用：默认使用同级 SlimeVR-Tracker-nRF-CC 的 west 工作区；若不存在则用本仓库根目录的 .west。
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot '_common.ps1')
 
 $CC        = Split-Path $PSScriptRoot -Parent
 $APP       = if ($AppDir) { $AppDir } else { Join-Path $CC 'SlimeVR-Tracker-nRF-Receiver' }
 $PATCH_DIR = Join-Path $CC 'patches\receiver'
 $OUT_DIR   = if ($OutDir) { $OutDir } else { Join-Path $CC 'build' }
 $WORK_DIR  = Join-Path $OUT_DIR '.work'
-$TOOLCHAIN = 'C:\ncs\toolchains\c1a76fddb2'
-$WS        = if ($Workspace) { $Workspace } else { Join-Path (Split-Path $CC -Parent) 'SlimeVR-Tracker-nRF-CC' }
+$sibling   = Join-Path (Split-Path $CC -Parent) 'SlimeVR-Tracker-nRF-CC'
 
-$NRFUTIL = 'C:\Users\ChengCheng\AppData\Local\Programs\nrfconnect\resources\app.asar.unpacked\resources\nrfutil-sandboxes\8.1.1\93-series\0.1.2\bin\nrfutil.exe'
-if (-not (Test-Path $NRFUTIL)) {
-    $hit = Get-ChildItem "$env:LOCALAPPDATA\Programs\nrfconnect" -Recurse -Filter nrfutil.exe -ErrorAction SilentlyContinue |
-           Select-Object -First 1
-    if (-not $hit) { throw '找不到 nrfutil.exe，请检查 nRF Connect for VS Code 安装' }
-    $NRFUTIL = $hit.FullName
+if ($Workspace) {
+    $WS = $Workspace
+} elseif (Test-Path (Join-Path $sibling '.west')) {
+    $WS = $sibling
+} elseif (Test-Path (Join-Path $CC '.west')) {
+    $WS = $CC
+} else {
+    throw "找不到 west 工作区。先运行 scripts\bootstrap.ps1（或 -Workspace 指向已有 west 工作区根目录）"
 }
 
-if (-not (Test-Path $APP)) { throw "找不到接收器应用仓库: $APP`n先运行 scripts\update-official.ps1" }
+if (-not (Test-Path $APP)) { throw "找不到接收器应用仓库: $APP`n先运行 scripts\bootstrap.ps1" }
 if (-not (Test-Path (Join-Path $WS '.west'))) { throw "找不到 west 工作区: $WS`n用 -Workspace 指定 SDK 工作区根目录" }
+
+$NRFUTIL = Find-NrfUtil -Explicit $NrfUtil
+$LAUNCH  = Get-ToolchainLaunchArgs -ToolchainPath $ToolchainPath -NcsVersion $NcsVersion
+
 New-Item -ItemType Directory -Force -Path $OUT_DIR, $WORK_DIR | Out-Null
 
 & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'apply-patches.ps1') `
@@ -46,7 +55,7 @@ Write-Host "[build] work dir  = $WORK_DIR" -ForegroundColor DarkGray
 Write-Host "[build] artifacts = $OUT_DIR"  -ForegroundColor Cyan
 Write-Host "[build] board     = $Board"    -ForegroundColor Cyan
 
-& $NRFUTIL toolchain-manager launch --toolchain-path $TOOLCHAIN --chdir $WS -- west @westArgs
+& $NRFUTIL toolchain-manager launch @LAUNCH --chdir $WS -- west @westArgs
 if ($LASTEXITCODE -ne 0) { throw "build failed: $LASTEXITCODE" }
 
 $uf2 = Join-Path $WORK_DIR 'zephyr\zephyr.uf2'

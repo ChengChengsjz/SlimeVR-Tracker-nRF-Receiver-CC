@@ -1,0 +1,4 @@
+# 本仓库补丁集所针对的上游应用仓库快照。
+# scripts/bootstrap.ps1 用它克隆/检出；scripts/update-official.ps1 默认用它。
+UPSTREAM_URL=https://github.com/SlimeVR/SlimeVR-Tracker-nRF-Receiver.git
+UPSTREAM_COMMIT=712aca0680d65b091d7f014ffb0c86ec1d16cc8c
