@@ -64,3 +64,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-receiver.ps1
 ## 许可证
 
 上游代码为 MIT / Apache-2.0 双许可，见 `LICENSE-MIT` 与 `LICENSE-APACHE`。
+
+## 上游与相关仓库
+
+- **上游（本仓库是其 fork）**：[SlimeVR/SlimeVR-Tracker-nRF-Receiver](https://github.com/SlimeVR/SlimeVR-Tracker-nRF-Receiver)
+- **本仓库**：[ChengChengsjz/SlimeVR-Tracker-nRF-Receiver-CC](https://github.com/ChengChengsjz/SlimeVR-Tracker-nRF-Receiver-CC)
+- **Tracker 固件**：[ChengChengsjz/SlimeVR-Tracker-nRF-CC](https://github.com/ChengChengsjz/SlimeVR-Tracker-nRF-CC)（fork 自官方 Tracker）
+- **刷写 / 调试工具**：[ChengChengsjz/SlimeVR-nRF-Tool](https://github.com/ChengChengsjz/SlimeVR-nRF-Tool)
+
+`main` 是我们自己的提交；`upstream-snapshot` 分支保留上游快照，便于对照。
